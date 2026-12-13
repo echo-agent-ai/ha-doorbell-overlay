@@ -1,0 +1,6 @@
+show:
+  fields:
+    event_id:
+      required: true
+      selector:
+        text:

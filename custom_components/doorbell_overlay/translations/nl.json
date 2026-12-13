@@ -1,0 +1,50 @@
+{
+  "title": "Deurbel in beeld",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Verbinding maken met de tv",
+        "description": "Start de ontvanger op de tv. Kies de Protect-deurbel en camera’s en de afstandsbediening die aangeeft of de tv aanstaat.",
+        "data": {
+          "host": "Lokaal IP-adres van de tv",
+          "port": "Poort",
+          "event_entity": "Deurbelgebeurtenis",
+          "power_entity": "Afstandsbediening van de tv",
+          "still_entity": "Camera voor foto’s",
+          "live_entity": "Camera voor livebeeld"
+        }
+      },
+      "confirm": {
+        "title": "Vergelijk de vingerafdruk van de tv",
+        "description": "Vergelijk alle groepen met die op de tv:\n\n**{fingerprint}**\n\nZijn ze gelijk? Start dan het koppelen op de tv en voer alle zes cijfers in.",
+        "data": {
+          "confirm_pin": "De vingerafdrukken komen overeen",
+          "code": "Eenmalige koppelcode"
+        }
+      }
+    },
+    "error": {
+      "invalid_host": "Voer een lokaal IP-adres in.",
+      "invalid_entity": "Kies een passende entiteit uit de lijst.",
+      "cannot_connect": "De ontvanger is niet bereikbaar. Controleer het adres en de poort.",
+      "compare_pin": "Bevestig eerst de volledige vingerafdruk.",
+      "invalid_code": "Voer zes cijfers in, ook als de code met een nul begint.",
+      "pair_failed": "Koppelen mislukt. Controleer de koppelmodus en code op de tv. Verwijder eerst een eventuele bestaande koppeling op de tv."
+    },
+    "abort": {
+      "pin_changed": "Het certificaat van de tv is gewijzigd. Controleer de ontvanger en begin opnieuw met koppelen."
+    }
+  },
+  "services": {
+    "show": {
+      "name": "Deurbel in beeld",
+      "description": "Toon deze deurbeloproep op de gekoppelde tv als die al aanstaat.",
+      "fields": {
+        "event_id": {
+          "name": "Gebeurtenis-ID",
+          "description": "De Protect-ID van de deurbelgebeurtenis die de automatisering startte."
+        }
+      }
+    }
+  }
+}

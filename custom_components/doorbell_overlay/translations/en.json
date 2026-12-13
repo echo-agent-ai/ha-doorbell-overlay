@@ -1,0 +1,50 @@
+{
+  "title": "Doorbell Overlay",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to the TV",
+        "description": "Start the receiver on the TV. Select the Protect doorbell and cameras and the remote that reports TV power.",
+        "data": {
+          "host": "TV LAN IP address",
+          "port": "Port",
+          "event_entity": "Doorbell event",
+          "power_entity": "TV remote",
+          "still_entity": "Snapshot camera",
+          "live_entity": "Live camera"
+        }
+      },
+      "confirm": {
+        "title": "Compare the TV fingerprint",
+        "description": "Compare every group with the TV:\n\n**{fingerprint}**\n\nOnly if they match, open pairing on the TV and enter all six digits.",
+        "data": {
+          "confirm_pin": "The fingerprints match",
+          "code": "One-time pairing code"
+        }
+      }
+    },
+    "error": {
+      "invalid_host": "Enter a local IP address.",
+      "invalid_entity": "Choose a matching entity from the list.",
+      "cannot_connect": "Could not reach the receiver. Check its address and port.",
+      "compare_pin": "Confirm the complete fingerprint first.",
+      "invalid_code": "Enter six digits, including any leading zeros.",
+      "pair_failed": "Pairing failed. Check the TV pairing window and code. If already paired, unpair on the TV first."
+    },
+    "abort": {
+      "pin_changed": "The TV certificate changed. Verify the receiver and start pairing again."
+    }
+  },
+  "services": {
+    "show": {
+      "name": "Show current ring",
+      "description": "Show this doorbell ring on the paired TV only when already on.",
+      "fields": {
+        "event_id": {
+          "name": "Event ID",
+          "description": "Protect event ID from the triggering doorbell event."
+        }
+      }
+    }
+  }
+}
